@@ -1,0 +1,72 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Organza.SiteMaster" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><asp:Literal ID="ltTitle" runat="server" /></title>
+    <asp:Literal ID="ltStyles" runat="server" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server" defaultbutton="btnDummy">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePartialRendering="false" />
+        <asp:Button ID="btnDummy" runat="server" style="display:none" />
+
+        <div class="app-shell">
+            <header class="topbar">
+                <a class="brand" href="~/Default.aspx" runat="server">ORGAN<span>ZZA</span></a>
+                <div class="topbar-right">
+                    <div class="user-chip">
+                        <%: Organza.App_Code.Common.CurrentFullName %>
+                        <span class="role"><%: Organza.App_Code.Common.CurrentRole %></span>
+                    </div>
+                    <a class="btn-signout" href="~/Login.aspx?logout=1" runat="server">Sign out</a>
+                </div>
+            </header>
+
+            <div class="body-row">
+                <nav class="sidebar" aria-label="Main navigation">
+                    <div class="nav-section">Overview</div>
+                    <a class="nav-link" href="~/Default.aspx" runat="server">Dashboard</a>
+                    <a class="nav-link" id="lnkEmployees" href="~/Employees/EmployeeManagement.aspx" runat="server">Staff Directory</a>
+                    <a class="nav-link" id="lnkDepartments" href="~/Departments/DepartmentManagement.aspx" runat="server">Departments</a>
+
+                    <div class="nav-section">Attendance &amp; Scheduling</div>
+                    <a class="nav-link" href="~/Attendance/AttendanceMark.aspx" runat="server">Mark Attendance</a>
+                    <a class="nav-link" href="~/Attendance/AttendanceReport.aspx" runat="server">Attendance Report</a>
+                    <a class="nav-link" href="~/Attendance/ScheduleManagement.aspx" runat="server">Shift Schedule</a>
+
+                    <div class="nav-section">Leave Management</div>
+                    <a class="nav-link" href="~/Leave/LeaveApply.aspx" runat="server">Apply for Leave</a>
+                    <a class="nav-link" href="~/Leave/LeaveBalance.aspx" runat="server">Leave Balance</a>
+                    <a class="nav-link" id="lnkLeaveApproval" href="~/Leave/LeaveApproval.aspx" runat="server">Leave Approval</a>
+
+                    <div class="nav-section">Notices &amp; Announcements</div>
+                    <a class="nav-link" href="~/Notices/NoticeList.aspx" runat="server">Notice Board</a>
+                    <a class="nav-link" id="lnkNoticeCreate" href="~/Notices/NoticeCreate.aspx" runat="server">Create Notice</a>
+
+                    <div class="nav-section">Organzza Chat</div>
+                    <a class="nav-link" href="~/Chat/Chat.aspx" runat="server">Chat</a>
+
+                    <div class="nav-section">Payroll Management</div>
+                    <a class="nav-link" id="lnkPayrollSetup" href="~/Payroll/PayrollSetup.aspx" runat="server">Salary Structure</a>
+                    <a class="nav-link" id="lnkPayrollProcess" href="~/Payroll/PayrollProcess.aspx" runat="server">Process Payroll</a>
+                    <a class="nav-link" href="~/Payroll/Payslip.aspx" runat="server">My Payslip</a>
+                </nav>
+
+                <main class="content">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                    </asp:ContentPlaceHolder>
+                </main>
+            </div>
+        </div>
+    </form>
+
+    <asp:Literal ID="ltScripts" runat="server" />
+    <asp:ContentPlaceHolder ID="ScriptContent" runat="server">
+    </asp:ContentPlaceHolder>
+</body>
+</html>

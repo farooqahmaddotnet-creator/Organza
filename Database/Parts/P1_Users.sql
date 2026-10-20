@@ -1,0 +1,53 @@
+USE OrganzaDB;
+GO
+/* Part 1 - Users (43). Departments already loaded. */
+SET IDENTITY_INSERT dbo.Users ON;
+INSERT INTO dbo.Users
+    (EmployeeId, UserName, PasswordHash, Salt, FullName, Email, Phone, Role,
+     DepartmentId, Designation, JoiningDate, ManagerId, BasicSalary, IsActive, CreatedOn)
+VALUES
+    (1,  N'admin',         N'1sI8ArXvWijLHX+80Y6fMvbWFaIJcrDK21VMAzH/si4=', N'ORGANZA', N'Ayesha Rahman',  N'admin@organzza.com',     N'01710000001', N'Admin',    1,  N'Chief Executive Officer',   '2019-01-01', NULL, 250000, 1, GETDATE()),
+    (2,  N'hr',            N'TNuu6Q7C+pe/ePm+omgisIT1N7sM2eV8BKjyuQD3ebg=', N'ORGANZA', N'Sarah Khan',     N'hr@organzza.com',        N'01710000002', N'HR',       2,  N'HR & Admin Director',       '2019-02-01', 1,   120000, 1, GETDATE()),
+    (3,  N'factory_mgr',   N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Rashed Karim',   N'factory@organzza.com',   N'01710000003', N'Manager',  1,  N'Factory Manager',           '2019-03-01', 1,   180000, 1, GETDATE()),
+    (4,  N'fin_mgr',       N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Imran Malik',    N'fin@organzza.com',       N'01710000004', N'Manager',  3,  N'Finance Manager',           '2019-04-01', 1,   95000,  1, GETDATE()),
+    (5,  N'mer_mgr',       N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Nadia Karim',    N'merch@organzza.com',     N'01710000005', N'Manager',  4,  N'Chief Merchandiser',        '2019-05-01', 1,   110000, 1, GETDATE()),
+    (6,  N'cut_mgr',       N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Rafiqul Islam',  N'cutting@organzza.com',   N'01710000006', N'Manager',  5,  N'Cutting Manager',           '2019-06-01', 3,   70000,  1, GETDATE()),
+    (7,  N'sew_mgr',       N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Mahmuda Begum',  N'sewing@organzza.com',    N'01710000007', N'Manager',  6,  N'Sewing Manager',            '2019-07-01', 3,   75000,  1, GETDATE()),
+    (8,  N'finp_mgr',      N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Jasim Uddin',    N'finishing@organzza.com', N'01710000008', N'Manager',  7,  N'Finishing & Packing Manager', '2019-08-01', 3, 70000, 1, GETDATE()),
+    (9,  N'qc_mgr',        N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Rubel Hossain',  N'quality@organzza.com',   N'01710000009', N'Manager',  8,  N'Quality Control Manager',   '2019-09-01', 3,   78000,  1, GETDATE()),
+    (10, N'cmp_mgr',       N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Fatema Akter',   N'compliance@organzza.com',N'01710000010', N'Manager',  9,  N'Compliance & Welfare Manager', '2019-10-01', 1, 82000, 1, GETDATE()),
+    (11, N'ie_mgr',        N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Shahidul Alam',  N'ie@organzza.com',        N'01710000011', N'Manager', 10, N'Industrial Engineering Manager', '2019-11-01', 3, 68000, 1, GETDATE()),
+    (12, N'mnt_mgr',       N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Anwar Hossain',  N'maintenance@organzza.com', N'01710000012', N'Manager', 11, N'Maintenance Manager',      '2019-12-01', 3,   65000,  1, GETDATE()),
+    (13, N'it_mgr',        N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Ali Hassan',     N'it@organzza.com',        N'01710000013', N'Manager', 12, N'IT Manager',                '2020-01-01', 1,   70000,  1, GETDATE()),
+    (14, N'store_mgr',     N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Kamal Ahmed',    N'store@organzza.com',     N'01710000014', N'Manager', 13, N'Store & Inventory Manager', '2020-02-01', 3, 65000, 1, GETDATE()),
+    (15, N'sct_mgr',       N'6Pviqs+AYVU71dmLo33HuRQI9hzrCBFoz4zNO+GpUHk=', N'ORGANZA', N'Nasir Khan',     N'security@organzza.com',  N'01710000015', N'Manager', 14, N'Security & Transport Manager', '2020-03-01', 1, 55000, 1, GETDATE()),
+    (16, N'mer_exec1',     N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Tanvir Hasan',   N'tanvir@organzza.com',    N'01710000016', N'Employee', 4,  N'Merchandiser',              '2021-01-05', 5,   45000,  1, GETDATE()),
+    (17, N'mer_exec2',     N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Sohana Rahman',  N'sohana@organzza.com',    N'01710000017', N'Employee', 4,  N'Assistant Merchandiser',    '2021-03-09', 5,   35000,  1, GETDATE()),
+    (43, N'acct_exec',     N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Mahmudul Hasan', N'mahmudul@organzza.com',  N'01710000043', N'Employee', 3,  N'Accounts Executive',        '2022-02-14', 4,   32000,  1, GETDATE()),
+    (18, N'cut_sup',       N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Md. Shah Alam',  N'shahalam@organzza.com',  N'01710000018', N'Employee', 5,  N'Cutting Supervisor',        '2020-06-01', 6,   32000,  1, GETDATE()),
+    (19, N'cut_op1',       N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Abdul Karim',    N'akarim@organzza.com',    N'01710000019', N'Employee', 5,  N'Cutting Operator',          '2021-04-12', 18,  18000,  1, GETDATE()),
+    (20, N'cut_op2',       N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Ratan Mia',      N'ratan@organzza.com',     N'01710000020', N'Employee', 5,  N'Cutting Operator',          '2021-06-01', 18,  18000,  1, GETDATE()),
+    (21, N'sew_sup',       N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Nasima Akter',   N'nasima@organzza.com',    N'01710000021', N'Employee', 6,  N'Line Supervisor',           '2020-08-10', 7,   30000,  1, GETDATE()),
+    (22, N'sew_op1',       N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Rina Begum',     N'rina@organzza.com',      N'01710000022', N'Employee', 6,  N'Sewing Operator (Overlock)', '2021-05-06', 21, 17000, 1, GETDATE()),
+    (23, N'sew_op2',       N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Salma Khatun',   N'salma@organzza.com',     N'01710000023', N'Employee', 6,  N'Sewing Operator (Flat)',     '2021-07-01', 21,  16500,  1, GETDATE()),
+    (24, N'sew_op3',       N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Popy Nahar',     N'popy@organzza.com',      N'01710000024', N'Employee', 6,  N'Sewing Operator',           '2021-09-15', 21,  17000,  1, GETDATE()),
+    (25, N'sew_hlp1',      N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Sohag Rana',     N'sohag@organzza.com',     N'01710000025', N'Employee', 6,  N'Sewing Helper',             '2022-01-10', 21,  13000,  1, GETDATE()),
+    (26, N'sew_fin1',      N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Mina Akter',     N'mina@organzza.com',      N'01710000026', N'Employee', 6,  N'Finisher',                  '2022-03-20', 21,  15000,  1, GETDATE()),
+    (27, N'sew_qc1',       N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Shimu Banik',    N'shimu@organzza.com',     N'01710000027', N'Employee', 6,  N'Line Quality Checker',      '2021-11-01', 21,  21000,  1, GETDATE()),
+    (28, N'finp_sup',      N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Parvez Hossain', N'parvez@organzza.com',    N'01710000028', N'Employee', 7,  N'Finishing Supervisor',      '2020-10-01', 8,   30000,  1, GETDATE()),
+    (29, N'finp_insp',     N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Liton Das',      N'liton@organzza.com',      N'01710000029', N'Employee', 7,  N'Quality Inspector',         '2021-02-15', 28,  20000,  1, GETDATE()),
+    (30, N'finp_op1',      N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Mukta Rani',     N'mukta@organzza.com',     N'01710000030', N'Employee', 7,  N'Ironing Operator',          '2022-05-01', 28,  15000,  1, GETDATE()),
+    (31, N'finp_pack',     N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Babul Akter',    N'babul@organzza.com',     N'01710000031', N'Employee', 7,  N'Packing Assistant',         '2022-08-10', 28,  13000,  1, GETDATE()),
+    (32, N'qc_insp1',      N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Hridoy Mia',     N'hridoy@organzza.com',    N'01710000032', N'Employee', 8,  N'Fabric Inspector',          '2021-08-01', 9,   22000,  1, GETDATE()),
+    (33, N'qc_insp2',      N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Lucky Akter',    N'lucky@organzza.com',     N'01710000033', N'Employee', 8,  N'Inline Quality Inspector',  '2022-04-18', 9,   20000,  1, GETDATE()),
+    (34, N'welf_officer',  N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Rehana Parvin',  N'rehana@organzza.com',    N'01710000034', N'Employee', 9,  N'Welfare Officer',           '2020-12-01', 10,  28000,  1, GETDATE()),
+    (35, N'fire_marshal',  N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Nirmol Roy',     N'nirmol@organzza.com',    N'01710000035', N'Employee', 9,  N'Fire Safety Officer',       '2021-01-10', 10,  25000,  1, GETDATE()),
+    (36, N'ie_exec1',      N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Saif Uddin',     N'saif@organzza.com',      N'01710000036', N'Employee', 10, N'Industrial Engineer',       '2021-10-05', 11,  45000,  1, GETDATE()),
+    (37, N'mnt_elec',      N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Sujon Babu',     N'sujon@organzza.com',     N'01710000037', N'Employee', 11, N'Electrician',               '2020-11-20', 12,  22000,  1, GETDATE()),
+    (38, N'it_exec1',      N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Shakil Ahmed',   N'shakil@organzza.com',    N'01710000038', N'Employee', 12, N'System Administrator',      '2021-12-15', 13,  45000,  1, GETDATE()),
+    (39, N'store_keeper',  N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Khokon Sarker',  N'khokon@organzza.com',    N'01710000039', N'Employee', 13, N'Store Keeper',              '2021-03-25', 14,  20000,  1, GETDATE()),
+    (40, N'store_asst',    N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Delowar Hossain', N'delowar@organzza.com',   N'01710000040', N'Employee', 13, N'Store Assistant',           '2022-06-15', 39,  15000,  1, GETDATE()),
+    (41, N'sec_guard1',    N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Mohiuddin Khan', N'mohiuddin@organzza.com', N'01710000041', N'Employee', 14, N'Security Guard',            '2020-09-01', 15,  14000,  1, GETDATE()),
+    (42, N'sec_guard2',    N'Q5Jdr8UGMqqbxXfPipExCquY10L1DmDtOsfbdQsMWhI=', N'ORGANZA', N'Babul Mia',      N'babulmia@organzza.com',  N'01710000042', N'Employee', 14, N'Security Guard',            '2021-07-20', 15,  14000,  1, GETDATE());
+SET IDENTITY_INSERT dbo.Users OFF;
+GO

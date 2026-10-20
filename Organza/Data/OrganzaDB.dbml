@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database Name="OrganzaDB"
+          xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="Web"
+             ConnectionString="$ConnectionStrings$OrganzaDB"
+             Provider="System.Data.SqlClient"
+             SettingsFileName="Web.config" />
+
+  <Tables>
+    <Table Name="dbo.Departments" Member="Departments">
+      <Type Name="Department">
+        <Column Name="DepartmentId" Type="System.Int32" DbType="INT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="DepartmentName" Type="System.String" DbType="NVARCHAR(100) NOT NULL" CanBeNull="false" />
+        <Column Name="DepartmentCode" Type="System.String" DbType="NVARCHAR(20) NOT NULL" CanBeNull="false" />
+        <Column Name="HeadOfDepartment" Type="System.String" DbType="NVARCHAR(100)" CanBeNull="true" />
+        <Column Name="IsActive" Type="System.Boolean" DbType="BIT NOT NULL" CanBeNull="false" />
+        <Association Name="FK_Users_Departments" Member="Users" ThisKey="DepartmentId" OtherKey="DepartmentId" Type="User" />
+        <Association Name="FK_EmployeeShifts_Users_Back" Member="EmployeeShifts" ThisKey="DepartmentId" OtherKey="DepartmentId" Type="EmployeeShift" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.Users" Member="Users">
+      <Type Name="User">
+        <Column Name="EmployeeId" Type="System.Int32" DbType="INT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="UserName" Type="System.String" DbType="NVARCHAR(50) NOT NULL" CanBeNull="false" />
+        <Column Name="PasswordHash" Type="System.String" DbType="NVARCHAR(200) NOT NULL" CanBeNull="false" />
+        <Column Name="Salt" Type="System.String" DbType="NVARCHAR(50) NOT NULL" CanBeNull="false" />
+        <Column Name="FullName" Type="System.String" DbType="NVARCHAR(150) NOT NULL" CanBeNull="false" />
+        <Column Name="Email" Type="System.String" DbType="NVARCHAR(150)" CanBeNull="true" />
+        <Column Name="Phone" Type="System.String" DbType="NVARCHAR(20)" CanBeNull="true" />
+        <Column Name="Role" Type="System.String" DbType="NVARCHAR(30) NOT NULL" CanBeNull="false" />
+        <Column Name="DepartmentId" Type="System.Int32" DbType="INT" CanBeNull="true" />
+        <Column Name="Designation" Type="System.String" DbType="NVARCHAR(100)" CanBeNull="true" />
+        <Column Name="JoiningDate" Type="System.Nullable`1[[System.DateTime, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="DATE" CanBeNull="true" />
+        <Column Name="ManagerId" Type="System.Int32" DbType="INT" CanBeNull="true" />
+        <Column Name="BasicSalary" Type="System.Decimal" DbType="DECIMAL(18,2) NOT NULL" CanBeNull="false" />
+        <Column Name="IsActive" Type="System.Boolean" DbType="BIT NOT NULL" CanBeNull="false" />
+        <Column Name="CreatedOn" Type="System.DateTime" DbType="DATETIME NOT NULL" CanBeNull="false" />
+        <Association Name="FK_Users_Departments" Member="Department" ThisKey="DepartmentId" OtherKey="DepartmentId" Type="Department" IsForeignKey="true" />
+        <Association Name="FK_Users_Manager" Member="Manager" ThisKey="ManagerId" OtherKey="EmployeeId" Type="User" IsForeignKey="true" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.Shifts" Member="Shifts">
+      <Type Name="Shift">
+        <Column Name="ShiftId" Type="System.Int32" DbType="INT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="ShiftName" Type="System.String" DbType="NVARCHAR(50) NOT NULL" CanBeNull="false" />
+        <Column Name="StartTime" Type="System.DateTime" DbType="TIME NOT NULL" CanBeNull="false" />
+        <Column Name="EndTime" Type="System.DateTime" DbType="TIME NOT NULL" CanBeNull="false" />
+        <Column Name="GraceMinutes" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="IsActive" Type="System.Boolean" DbType="BIT NOT NULL" CanBeNull="false" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.EmployeeShifts" Member="EmployeeShifts">
+      <Type Name="EmployeeShift">
+        <Column Name="EmployeeShiftId" Type="System.Int32" DbType="INT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="EmployeeId" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="ShiftId" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="EffectiveFrom" Type="System.DateTime" DbType="DATE NOT NULL" CanBeNull="false" />
+        <Column Name="EffectiveTo" Type="System.Nullable`1[[System.DateTime, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="DATE" CanBeNull="true" />
+        <Column Name="WorkingDays" Type="System.String" DbType="NVARCHAR(20) NOT NULL" CanBeNull="false" />
+        <Association Name="FK_EmployeeShifts_Users" Member="User" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="User" IsForeignKey="true" />
+        <Association Name="FK_EmployeeShifts_Shifts" Member="Shift" ThisKey="ShiftId" OtherKey="ShiftId" Type="Shift" IsForeignKey="true" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.Attendance" Member="Attendances">
+      <Type Name="Attendance">
+        <Column Name="AttendanceId" Type="System.Int64" DbType="BIGINT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="EmployeeId" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="AttendanceDate" Type="System.DateTime" DbType="DATE NOT NULL" CanBeNull="false" />
+        <Column Name="CheckInTime" Type="System.Nullable`1[[System.DateTime, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="DATETIME" CanBeNull="true" />
+        <Column Name="CheckOutTime" Type="System.Nullable`1[[System.DateTime, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="DATETIME" CanBeNull="true" />
+        <Column Name="Status" Type="System.String" DbType="NVARCHAR(20) NOT NULL" CanBeNull="false" />
+        <Column Name="WorkingMinutes" Type="System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="INT" CanBeNull="true" />
+        <Column Name="Remarks" Type="System.String" DbType="NVARCHAR(200)" CanBeNull="true" />
+        <Column Name="MarkedBy" Type="System.Int32" DbType="INT" CanBeNull="true" />
+        <Association Name="FK_Attendance_Users" Member="User" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="User" IsForeignKey="true" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.LeaveTypes" Member="LeaveTypes">
+      <Type Name="LeaveType">
+        <Column Name="LeaveTypeId" Type="System.Int32" DbType="INT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="TypeName" Type="System.String" DbType="NVARCHAR(50) NOT NULL" CanBeNull="false" />
+        <Column Name="DaysPerYear" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="IsPaid" Type="System.Boolean" DbType="BIT NOT NULL" CanBeNull="false" />
+        <Column Name="IsActive" Type="System.Boolean" DbType="BIT NOT NULL" CanBeNull="false" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.LeaveRequests" Member="LeaveRequests">
+      <Type Name="LeaveRequest">
+        <Column Name="RequestId" Type="System.Int64" DbType="BIGINT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="EmployeeId" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="LeaveTypeId" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="FromDate" Type="System.DateTime" DbType="DATE NOT NULL" CanBeNull="false" />
+        <Column Name="ToDate" Type="System.DateTime" DbType="DATE NOT NULL" CanBeNull="false" />
+        <Column Name="TotalDays" Type="System.Decimal" DbType="DECIMAL(5,1) NOT NULL" CanBeNull="false" />
+        <Column Name="Reason" Type="System.String" DbType="NVARCHAR(500) NOT NULL" CanBeNull="false" />
+        <Column Name="Status" Type="System.String" DbType="NVARCHAR(20) NOT NULL" CanBeNull="false" />
+        <Column Name="AppliedOn" Type="System.DateTime" DbType="DATETIME NOT NULL" CanBeNull="false" />
+        <Column Name="ApprovedBy" Type="System.Int32" DbType="INT" CanBeNull="true" />
+        <Column Name="ApprovedOn" Type="System.Nullable`1[[System.DateTime, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="DATETIME" CanBeNull="true" />
+        <Column Name="Remarks" Type="System.String" DbType="NVARCHAR(300)" CanBeNull="true" />
+        <Association Name="FK_LeaveRequests_Users" Member="User" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="User" IsForeignKey="true" />
+        <Association Name="FK_LeaveRequests_Types" Member="LeaveType" ThisKey="LeaveTypeId" OtherKey="LeaveTypeId" Type="LeaveType" IsForeignKey="true" />
+        <Association Name="FK_LeaveRequests_Approver" Member="Approver" ThisKey="ApprovedBy" OtherKey="EmployeeId" Type="User" IsForeignKey="true" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.LeaveBalances" Member="LeaveBalances">
+      <Type Name="LeaveBalance">
+        <Column Name="BalanceId" Type="System.Int32" DbType="INT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="EmployeeId" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="LeaveTypeId" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="CalendarYear" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="TotalDays" Type="System.Decimal" DbType="DECIMAL(5,1) NOT NULL" CanBeNull="false" />
+        <Column Name="UsedDays" Type="System.Decimal" DbType="DECIMAL(5,1) NOT NULL" CanBeNull="false" />
+        <Association Name="FK_LeaveBalances_Users" Member="User" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="User" IsForeignKey="true" />
+        <Association Name="FK_LeaveBalances_Type" Member="LeaveType" ThisKey="LeaveTypeId" OtherKey="LeaveTypeId" Type="LeaveType" IsForeignKey="true" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.Notices" Member="Notices">
+      <Type Name="Notice">
+        <Column Name="NoticeId" Type="System.Int64" DbType="BIGINT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="Title" Type="System.String" DbType="NVARCHAR(200) NOT NULL" CanBeNull="false" />
+        <Column Name="Content" Type="System.String" DbType="NVARCHAR(MAX) NOT NULL" CanBeNull="false" />
+        <Column Name="Category" Type="System.String" DbType="NVARCHAR(50) NOT NULL" CanBeNull="false" />
+        <Column Name="Priority" Type="System.String" DbType="NVARCHAR(20) NOT NULL" CanBeNull="false" />
+        <Column Name="TargetRole" Type="System.String" DbType="NVARCHAR(30)" CanBeNull="true" />
+        <Column Name="CreatedBy" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="CreatedOn" Type="System.DateTime" DbType="DATETIME NOT NULL" CanBeNull="false" />
+        <Column Name="PublishFrom" Type="System.Nullable`1[[System.DateTime, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="DATE" CanBeNull="true" />
+        <Column Name="PublishTo" Type="System.Nullable`1[[System.DateTime, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="DATE" CanBeNull="true" />
+        <Column Name="IsActive" Type="System.Boolean" DbType="BIT NOT NULL" CanBeNull="false" />
+        <Association Name="FK_Notices_Users" Member="Creator" ThisKey="CreatedBy" OtherKey="EmployeeId" Type="User" IsForeignKey="true" />
+        <Association Name="FK_NoticeReads_Notices" Member="NoticeReads" ThisKey="NoticeId" OtherKey="NoticeId" Type="NoticeRead" IsForeignKey="true" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.NoticeReads" Member="NoticeReads">
+      <Type Name="NoticeRead">
+        <Column Name="NoticeReadId" Type="System.Int64" DbType="BIGINT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="NoticeId" Type="System.Int64" DbType="BIGINT NOT NULL" CanBeNull="false" />
+        <Column Name="EmployeeId" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="ReadOn" Type="System.DateTime" DbType="DATETIME NOT NULL" CanBeNull="false" />
+        <Association Name="FK_NoticeReads_Notices" Member="Notice" ThisKey="NoticeId" OtherKey="NoticeId" Type="Notice" IsForeignKey="true" />
+        <Association Name="FK_NoticeReads_Users" Member="User" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="User" IsForeignKey="true" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.ChatRooms" Member="ChatRooms">
+      <Type Name="ChatRoom">
+        <Column Name="RoomId" Type="System.Int64" DbType="BIGINT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="RoomName" Type="System.String" DbType="NVARCHAR(100) NOT NULL" CanBeNull="false" />
+        <Column Name="CreatedBy" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="CreatedOn" Type="System.DateTime" DbType="DATETIME NOT NULL" CanBeNull="false" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.ChatRoomMembers" Member="ChatRoomMembers">
+      <Type Name="ChatRoomMember">
+        <Column Name="RoomId" Type="System.Int64" DbType="BIGINT NOT NULL" CanBeNull="false" IsPrimaryKey="true" />
+        <Column Name="EmployeeId" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" IsPrimaryKey="true" />
+        <Column Name="JoinedOn" Type="System.DateTime" DbType="DATETIME NOT NULL" CanBeNull="false" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.ChatMessages" Member="ChatMessages">
+      <Type Name="ChatMessage">
+        <Column Name="MessageId" Type="System.Int64" DbType="BIGINT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="SenderId" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="ReceiverId" Type="System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="INT" CanBeNull="true" />
+        <Column Name="RoomId" Type="System.Nullable`1[[System.Int64, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="BIGINT" CanBeNull="true" />
+        <Column Name="Message" Type="System.String" DbType="NVARCHAR(1000) NOT NULL" CanBeNull="false" />
+        <Column Name="SentOn" Type="System.DateTime" DbType="DATETIME NOT NULL" CanBeNull="false" />
+        <Column Name="IsRead" Type="System.Boolean" DbType="BIT NOT NULL" CanBeNull="false" />
+        <Column Name="ReadOn" Type="System.Nullable`1[[System.DateTime, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="DATETIME" CanBeNull="true" />
+        <Association Name="FK_ChatMessages_Senders" Member="Sender" ThisKey="SenderId" OtherKey="EmployeeId" Type="User" IsForeignKey="true" />
+        <Association Name="FK_ChatMessages_Receivers" Member="Receiver" ThisKey="ReceiverId" OtherKey="EmployeeId" Type="User" IsForeignKey="true" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.EmployeeSalaries" Member="EmployeeSalaries">
+      <Type Name="EmployeeSalary">
+        <Column Name="EmployeeSalaryId" Type="System.Int32" DbType="INT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="EmployeeId" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="BasicPay" Type="System.Decimal" DbType="DECIMAL(18,2) NOT NULL" CanBeNull="false" />
+        <Column Name="HouseAllowance" Type="System.Decimal" DbType="DECIMAL(18,2) NOT NULL" CanBeNull="false" />
+        <Column Name="TransportAllowance" Type="System.Decimal" DbType="DECIMAL(18,2) NOT NULL" CanBeNull="false" />
+        <Column Name="MedicalAllowance" Type="System.Decimal" DbType="DECIMAL(18,2) NOT NULL" CanBeNull="false" />
+        <Column Name="OtherAllowance" Type="System.Decimal" DbType="DECIMAL(18,2) NOT NULL" CanBeNull="false" />
+        <Column Name="ProvidentFund" Type="System.Decimal" DbType="DECIMAL(18,2) NOT NULL" CanBeNull="false" />
+        <Column Name="TaxPercent" Type="System.Decimal" DbType="DECIMAL(5,2) NOT NULL" CanBeNull="false" />
+        <Column Name="EffectiveFrom" Type="System.DateTime" DbType="DATE NOT NULL" CanBeNull="false" />
+        <Column Name="IsActive" Type="System.Boolean" DbType="BIT NOT NULL" CanBeNull="false" />
+        <Association Name="FK_EmployeeSalaries_Users" Member="User" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="User" IsForeignKey="true" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.PayrollRuns" Member="PayrollRuns">
+      <Type Name="PayrollRun">
+        <Column Name="PayrollId" Type="System.Int64" DbType="BIGINT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="EmployeeId" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="PayMonth" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="PayYear" Type="System.Int32" DbType="INT NOT NULL" CanBeNull="false" />
+        <Column Name="BasicPay" Type="System.Decimal" DbType="DECIMAL(18,2) NOT NULL" CanBeNull="false" />
+        <Column Name="Allowances" Type="System.Decimal" DbType="DECIMAL(18,2) NOT NULL" CanBeNull="false" />
+        <Column Name="GrossPay" Type="System.Decimal" DbType="DECIMAL(18,2) NOT NULL" CanBeNull="false" />
+        <Column Name="Deductions" Type="System.Decimal" DbType="DECIMAL(18,2) NOT NULL" CanBeNull="false" />
+        <Column Name="NetPay" Type="System.Decimal" DbType="DECIMAL(18,2) NOT NULL" CanBeNull="false" />
+        <Column Name="Status" Type="System.String" DbType="NVARCHAR(20) NOT NULL" CanBeNull="false" />
+        <Column Name="ProcessedBy" Type="System.Int32" DbType="INT" CanBeNull="true" />
+        <Column Name="ProcessedOn" Type="System.Nullable`1[[System.DateTime, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="DATETIME" CanBeNull="true" />
+        <Column Name="PaidOn" Type="System.Nullable`1[[System.DateTime, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]" DbType="DATETIME" CanBeNull="true" />
+        <Association Name="FK_PayrollRuns_Users" Member="User" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="User" IsForeignKey="true" />
+        <Association Name="FK_Payslips_Payroll" Member="Payslips" ThisKey="PayrollId" OtherKey="PayrollId" Type="Payslip" IsForeignKey="true" />
+      </Type>
+    </Table>
+
+    <Table Name="dbo.Payslips" Member="Payslips">
+      <Type Name="Payslip">
+        <Column Name="PayslipId" Type="System.Int64" DbType="BIGINT NOT NULL IDENTITY" CanBeNull="false" IsPrimaryKey="true" IsDbGenerated="true" AutoSync="OnInsert" />
+        <Column Name="PayrollId" Type="System.Int64" DbType="BIGINT NOT NULL" CanBeNull="false" />
+        <Column Name="IssuedOn" Type="System.DateTime" DbType="DATETIME NOT NULL" CanBeNull="false" />
+        <Column Name="Notes" Type="System.String" DbType="NVARCHAR(300)" CanBeNull="true" />
+        <Association Name="FK_Payslips_Payroll" Member="PayrollRun" ThisKey="PayrollId" OtherKey="PayrollId" Type="PayrollRun" IsForeignKey="true" />
+      </Type>
+    </Table>
+  </Tables>
+</Database>
